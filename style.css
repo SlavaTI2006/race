@@ -1,0 +1,353 @@
+:root {
+  --bg: #0b0e14;
+  --panel: #131826;
+  --accent: #ffb020;
+  --text: #eef2ff;
+  --muted: #8a93ad;
+  --danger: #ff5c5c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #182033 0%, var(--bg) 70%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#game-wrap {
+  position: relative;
+  width: min(92vw, 480px);
+  aspect-ratio: 480 / 720;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2a2d34;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hud-right {
+  align-items: flex-end;
+}
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.hud-value {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* ---------- Opponent score chip ---------- */
+.opponent {
+  position: absolute;
+  top: 74px;
+  right: 18px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(19, 24, 38, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  display: none;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.opponent.show {
+  display: block;
+}
+
+.opponent .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.opponent.dead {
+  color: var(--danger);
+}
+
+/* ---------- Center banner ---------- */
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  padding: 10px 26px;
+  border-radius: 12px;
+  background: rgba(19, 24, 38, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-align: center;
+  white-space: nowrap;
+  display: none;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.banner.show {
+  display: block;
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 11, 18, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 3;
+  transition: opacity 0.25s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel {
+  text-align: center;
+  padding: 24px 22px;
+  width: 88%;
+  max-height: 92%;
+  overflow-y: auto;
+  background: rgba(19, 24, 38, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.panel h1 {
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.panel h2 {
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin: 14px 0 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: inherit;
+  color: var(--text);
+  background: #202738;
+  border: 1px solid #3a4460;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #14161c;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  transition: transform 0.1s ease, filter 0.15s ease;
+  width: 100%;
+}
+
+button + button {
+  margin-top: 8px;
+}
+
+button.ghost {
+  background: #232b3f;
+  color: var(--text);
+  border: 1px solid #3a4460;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+hr {
+  border: none;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  margin: 16px 0;
+}
+
+/* ---------- Result rows ---------- */
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.result-row strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row.big strong {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.result-row + .result-row {
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.result-row.win strong {
+  color: #4ade80;
+}
+
+.result-row.lose strong {
+  color: var(--danger);
+}
+
+/* ---------- Multiplayer ---------- */
+.code-box {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 10px;
+  color: var(--accent);
+  padding: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text);
+  background: #0f1422;
+  border: 1px solid #3a4460;
+  border-radius: 10px;
+  padding: 10px;
+  outline: none;
+}
+
+.row input:focus {
+  border-color: var(--accent);
+}
+
+.row button {
+  width: auto;
+  padding: 12px 18px;
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.you {
+  color: var(--accent);
+  font-weight: 800;
+}
