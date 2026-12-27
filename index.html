@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Lane Rush — Top-Down Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game" width="480" height="720"></canvas>
+
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item hud-right">
+        <span class="hud-label" id="best-label">BEST</span>
+        <span id="best" class="hud-value">0</span>
+      </div>
+    </div>
+
+    <div id="speedo" class="speedo">
+      <span class="hud-label">SPEED</span>
+      <span id="speed-val" class="speedo-val">0</span>
+      <span class="speedo-unit">km/h</span>
+      <span id="limit-val" class="speedo-limit">LIMIT 0</span>
+      <div class="speedo-bar"><div id="speed-fill" class="speedo-fill"></div></div>
+    </div>
+
+    <div id="opponent" class="opponent"></div>
+
+    <div id="status-banner" class="banner"></div>
+
+    <div id="overlay" class="overlay">
+      <div class="panel" id="panel"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
